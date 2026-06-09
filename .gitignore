@@ -1,0 +1,57 @@
+# Operating system
+.DS_Store
+Thumbs.db
+
+# Editors / IDEs
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+
+# Java / Kotlin / Gradle outputs
+.gradle/
+build/
+out/
+*.class
+*.jar
+*.war
+*.ear
+# …but the Gradle wrapper jar MUST be committed so ./gradlew works on a clone.
+!gradle/wrapper/gradle-wrapper.jar
+
+# Logs and local runtime data
+*.log
+logs/
+crash-reports/
+run/
+runs/
+
+# Minecraft / modding local artifacts
+.minecraft/
+mods/
+config/
+saves/
+resourcepacks/
+shaderpacks/
+
+# Diagnostic session exports: keep out of git by default
+sessions/
+reports/
+exports/
+*.jsonl
+*.csv
+*.ndjson
+
+# Python (offline analyzer)
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+graphs/
+
+# Environment / secrets
+.env
+.env.*
+!.env.example

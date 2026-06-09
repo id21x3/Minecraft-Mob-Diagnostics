@@ -1,0 +1,32 @@
+{
+	"schemaVersion": 1,
+	"id": "mobdiag",
+	"version": "${version}",
+	"name": "Mob Diagnostics",
+	"description": "Client-side observational diagnostics for Minecraft mob systems. Records visible mobs, lifecycles, regions, chunk density and farm behaviour using only data the normal client already receives, and turns it into reproducible reports and testable hypotheses. Observes, never interferes.",
+	"authors": [
+		"Ihor Danchuk"
+	],
+	"contact": {
+		"homepage": "https://github.com/IhorDanchuk/Minecraft-Mob-Diagnostics",
+		"sources": "https://github.com/IhorDanchuk/Minecraft-Mob-Diagnostics",
+		"issues": "https://github.com/IhorDanchuk/Minecraft-Mob-Diagnostics/issues"
+	},
+	"license": "MIT",
+	"icon": "assets/mobdiag/icon.png",
+	"environment": "client",
+	"entrypoints": {
+		"client": [
+			"dev.mobdiag.MobDiagnosticsClient"
+		]
+	},
+	"mixins": [],
+	"depends": {
+		"fabricloader": ">=0.16.0",
+		"fabric-api": "*",
+		"minecraft": "~${minecraft_version}",
+		"java": ">=21"
+	},
+	"suggests": {
+	}
+}

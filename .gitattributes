@@ -1,0 +1,13 @@
+# Normalise line endings. Source is LF in the repo; Windows tooling stays CRLF.
+* text=auto eol=lf
+
+# Windows batch must be CRLF to run under cmd.exe.
+*.bat text eol=crlf
+
+# The Gradle wrapper shell script must stay LF so it runs on Linux/macOS.
+gradlew text eol=lf
+
+# Treat these as binary (never touch line endings).
+*.jar binary
+*.png binary
+*.ico binary

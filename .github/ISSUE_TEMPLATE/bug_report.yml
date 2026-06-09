@@ -1,0 +1,40 @@
+name: Bug report
+description: Report incorrect behavior in diagnostics, recording, HUD, or analysis
+title: "[Bug]: "
+labels: ["type: bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: What happened?
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Minecraft version, loader, mod version, server type if known, singleplayer/multiplayer.
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostic-context
+    attributes:
+      label: Diagnostic context
+      description: Farm type, mode used, recording duration, regions configured. Remove private server data and coordinates unless necessary.
+    validations:
+      required: false
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or report excerpt
+      description: Paste only the minimal relevant excerpt. Do not publish private server addresses, tokens, player names, or sensitive coordinates.
+      render: text
+    validations:
+      required: false

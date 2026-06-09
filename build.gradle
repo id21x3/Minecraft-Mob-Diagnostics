@@ -1,0 +1,81 @@
+plugins {
+	id 'fabric-loom' version "${loom_version}"
+	id 'maven-publish'
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+	archivesName = project.archives_base_name
+}
+
+// Minecraft 1.21.8 ships on Java 21.
+def targetJavaVersion = 21
+
+repositories {
+	// Loom configures the Minecraft + Fabric maven repositories automatically.
+	// Add any extra repositories for optional integrations here.
+	mavenCentral()
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	mappings "net.fabricmc:yarn:${project.yarn_mappings}:v2"
+	modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+
+	// Fabric API. Pulled as a single module; Loom resolves the transitive sub-modules.
+	modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+}
+
+processResources {
+	inputs.property "version", project.version
+	inputs.property "minecraft_version", project.minecraft_version
+	inputs.property "loader_version", project.loader_version
+	def expandProps = [
+			"version"          : project.version,
+			"minecraft_version": project.minecraft_version,
+			"loader_version"   : project.loader_version
+	]
+
+	filesMatching("fabric.mod.json") {
+		expand expandProps
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.encoding = "UTF-8"
+	it.options.release.set(targetJavaVersion)
+}
+
+java {
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(targetJavaVersion)
+	}
+
+	// Loom attaches sources to the produced jar so end users can read them.
+	withSourcesJar()
+}
+
+jar {
+	from("LICENSE") {
+		rename { "${it}_${project.archives_base_name}" }
+	}
+}
+
+// Configure the maven publication so the mod can be published to a maven repo if desired.
+publishing {
+	publications {
+		create("mavenJava", MavenPublication) {
+			artifactId = project.archives_base_name
+			from components.java
+		}
+	}
+
+	repositories {
+		// Add repositories to publish to here.
+		// Notice: This block does NOT have the same function as the block in the top level.
+		// The repositories here will be used for publishing your artifact, not for
+		// retrieving dependencies.
+	}
+}

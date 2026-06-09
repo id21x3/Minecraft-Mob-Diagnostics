@@ -1,0 +1,8 @@
+{
+	"key.categories.mobdiag": "Mob Diagnostics",
+	"key.mobdiag.toggle_record": "Включить/выключить запись",
+	"key.mobdiag.toggle_hud": "Включить/выключить HUD",
+	"key.mobdiag.open_config": "Открыть экран диагностики",
+	"key.mobdiag.pos1": "Задать угол региона 1",
+	"key.mobdiag.pos2": "Задать угол региона 2"
+}

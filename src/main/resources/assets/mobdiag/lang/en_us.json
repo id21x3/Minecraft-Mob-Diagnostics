@@ -1,0 +1,8 @@
+{
+	"key.categories.mobdiag": "Mob Diagnostics",
+	"key.mobdiag.toggle_record": "Toggle recording",
+	"key.mobdiag.toggle_hud": "Toggle HUD",
+	"key.mobdiag.open_config": "Open diagnostics screen",
+	"key.mobdiag.pos1": "Set region corner 1",
+	"key.mobdiag.pos2": "Set region corner 2"
+}
