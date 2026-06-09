@@ -45,7 +45,8 @@ def simulate(params: ModelParams, duration_s: float, dt: float = 1.0, seed: int 
                 arrivals += n
             next_spawn = t + max(dt, params.spawn_interval_s)
         series[i] = len(death_times)
-    per_min = duration_s / 60.0 if duration_s > 0 else 1.0
+    # Rates over the actual simulated span (steps * dt), not the requested duration.
+    per_min = (steps * dt) / 60.0 if steps > 0 else 1.0
     return series, arrivals / per_min, removals / per_min
 
 

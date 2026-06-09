@@ -148,8 +148,10 @@ def build(outdir: str, scenario: str, minutes: int, seed: int = 7):
         "lifetimeHistogram": hist_life,
         "burstSizeHistogram": _hist(rng.poisson(pack, size=max(1, n_arr // 4)).astype(float), 1),
         "gapSecondsHistogram": _hist(rng.exponential(interval, size=max(1, n_arr // 4)), 1),
-        "hostileSeries": [float(series[i]) for i in range(0, duration, sample_every)],
-        "totalSeries": [float(round(series[i] * 1.25)) for i in range(0, duration, sample_every)],
+        # Like the real mod, the summary series is sampled denser (1 s) than the
+        # CSV aggregates (5 s), so the two intentionally differ in length.
+        "hostileSeries": [float(series[i]) for i in range(0, duration, 1)],
+        "totalSeries": [float(round(series[i] * 1.25)) for i in range(0, duration, 1)],
     }
     with open(os.path.join(outdir, "summary.json"), "w", encoding="utf-8") as f:
         json.dump(summary, f, indent=2)

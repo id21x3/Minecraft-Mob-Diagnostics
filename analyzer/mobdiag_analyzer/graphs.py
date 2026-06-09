@@ -34,20 +34,24 @@ def generate_all(session: Session, outdir: str) -> list:
 
 def live_over_time(session, outdir):
     plt = _mpl()
-    t = session.time_seconds()
-    total = session.total_series()
-    hostile = session.hostile_series()
-    if t.size == 0:
-        # Fall back to summary series with synthetic time.
+    # Prefer the CSV columns: t_s, total and hostile there share one sampling
+    # cadence, whereas summary.hostileSeries is sampled at a different interval and
+    # would not align with the CSV time axis.
+    t = session.agg.get("t_s")
+    hostile = session.agg.get("hostile")
+    total = session.agg.get("total")
+    if t is None or t.size == 0 or hostile is None or hostile.size == 0:
+        # Fall back to the summary series with a synthetic time axis.
         hostile = session.hostile_series()
         if hostile.size == 0:
             return []
-        t = np.arange(hostile.size)
+        t = np.arange(hostile.size, dtype=float)
         total = session.total_series()
     fig, ax = plt.subplots(figsize=(9, 4))
-    if total.size == t.size:
-        ax.plot(t, total, label="total", color="#3a86ff")
-    ax.plot(t[:hostile.size], hostile, label="hostile", color="#e63946")
+    n = min(t.size, hostile.size)
+    if total is not None and total.size >= n:
+        ax.plot(t[:n], total[:n], label="total", color="#3a86ff")
+    ax.plot(t[:n], hostile[:n], label="hostile", color="#e63946")
     ax.set_xlabel("time (s)")
     ax.set_ylabel("live mobs")
     ax.set_title(f"Live mobs over time — {session.name}")

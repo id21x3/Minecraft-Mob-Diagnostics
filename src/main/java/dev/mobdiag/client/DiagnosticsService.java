@@ -219,7 +219,10 @@ public final class DiagnosticsService {
     }
 
     public void onEntityUnload(Entity entity, ClientWorld world, MinecraftClient client) {
-        if (!running) {
+        // Ignore unloads from a different world (e.g. the old dimension's entities
+        // unloading during a dimension change), mirroring onEntityLoad — otherwise
+        // they would pollute this session's removal/lifetime statistics.
+        if (!running || client.world != world) {
             return;
         }
         TrackedEntity te = tracker.remove(entity.getId());
@@ -246,6 +249,13 @@ public final class DiagnosticsService {
         }
         if (client.world == null || client.player == null) {
             // Disconnected mid-session — close it out cleanly.
+            stop(client);
+            return;
+        }
+        if (!client.world.getRegistryKey().getValue().toString().equals(meta.getDimension())) {
+            // Dimension changed mid-session — the AFK context is no longer the one
+            // being measured, so finish this session rather than mixing dimensions.
+            log.info("[mobdiag] dimension changed; stopping session '{}'", meta.getName());
             stop(client);
             return;
         }

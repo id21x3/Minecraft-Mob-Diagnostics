@@ -65,11 +65,13 @@ public final class SessionRecorder {
                 csv.write(CSV_HEADER);
                 csv.write('\n');
             }
-            open = true;
+            // Write SESSION_START first (writeJsonLine no-ops when JSONL is disabled),
+            // then mark open — so a failed first write doesn't leave us "open".
             Map<String, Object> e = base(EventType.SESSION_START, meta.getStartEpochMs());
             e.put("name", meta.getName());
             e.put("dimension", meta.getDimension());
             writeJsonLine(e);
+            open = true;
         } catch (IOException ex) {
             lastError = ex;
             open = false;
